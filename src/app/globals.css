@@ -1,49 +1,167 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import "tailwindcss";
+
+/* ================================================
+   ZebraCustomClo - Design System
+   Monochrome Minimalist (Black/White/Gray)
+   ================================================ */
+
+@theme {
+  /* Zebra Brand Colors - Monochrome */
+  --color-zebra-black: #0A0A0A;
+  --color-zebra-white: #FAFAFA;
+  --color-zebra-gray-50: #F5F5F5;
+  --color-zebra-gray-100: #EBEBEB;
+  --color-zebra-gray-200: #D9D9D9;
+  --color-zebra-gray-300: #B8B8B8;
+  --color-zebra-gray-400: #8A8A8A;
+  --color-zebra-gray-500: #5C5C5C;
+  --color-zebra-gray-600: #404040;
+  --color-zebra-gray-700: #2A2A2A;
+  --color-zebra-gray-800: #1A1A1A;
+  --color-zebra-gray-900: #0F0F0F;
+
+  /* Fonts */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* Spacing Scale */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+  --spacing-4xl: 6rem;
+
+  /* Border Radius - Subtle */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Shadows - Minimal */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-md: 0 2px 4px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 4px 8px 0 rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+  --shadow-xl: 0 8px 16px 0 rgb(0 0 0 / 0.06), 0 4px 8px -4px rgb(0 0 0 / 0.04);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ================================================
+   Base Styles
+   ================================================ */
 
-html {
-  height: 100%;
-}
-
-html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: var(--color-zebra-white);
+  color: var(--color-zebra-black);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+/* ================================================
+   Utility Classes
+   ================================================ */
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@layer components {
+  .btn-primary {
+    @apply bg-zebra-black text-white px-6 py-3 rounded-lg font-medium
+           hover:bg-zebra-gray-800 active:scale-[0.98] transition-all
+           disabled:opacity-50 disabled:cursor-not-allowed;
   }
+
+  .btn-secondary {
+    @apply bg-zebra-gray-100 text-zebra-black px-6 py-3 rounded-lg font-medium
+           hover:bg-zebra-gray-200 active:scale-[0.98] transition-all
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply border border-zebra-gray-300 text-zebra-black px-6 py-3 rounded-lg font-medium
+           hover:bg-zebra-gray-50 hover:border-zebra-gray-400 transition-all;
+  }
+
+  .btn-ghost {
+    @apply text-zebra-gray-600 px-4 py-2 rounded-lg font-medium
+           hover:bg-zebra-gray-100 hover:text-zebra-black transition-all;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-zebra-gray-100 overflow-hidden;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg border border-zebra-gray-200
+           focus:outline-none focus:ring-2 focus:ring-zebra-gray-400 focus:border-transparent
+           placeholder:text-zebra-gray-400 transition-all;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl font-semibold text-zebra-black tracking-tight;
+  }
+
+  .section-subheading {
+    @apply text-base text-zebra-gray-500 max-w-2xl leading-relaxed;
+  }
+
+  .divider {
+    @apply border-t border-zebra-gray-200;
+  }
+
+  .tag {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+           bg-zebra-gray-100 text-zebra-gray-700;
+  }
+}
+
+/* ================================================
+   Scrollbar Styling
+   ================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-zebra-gray-50);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-zebra-gray-200);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-zebra-gray-300);
+}
+
+/* ================================================
+   Fabric.js Canvas Container
+   ================================================ */
+
+.canvas-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-conic-gradient(
+    var(--color-zebra-gray-50) 0% 25%,
+    white 0% 50%
+  ) 50% / 16px 16px;
 }

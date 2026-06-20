@@ -1,0 +1,165 @@
+{
+  "common": {
+    "brand": "ZebraCustom",
+    "whatsapp": "WhatsApp",
+    "backToHome": "返回首页"
+  },
+  "nav": {
+    "products": "产品",
+    "howItWorks": "流程",
+    "contact": "联系",
+    "getQuote": "获取报价"
+  },
+  "home": {
+    "hero": {
+      "title": "高端定制",
+      "titleAccent": "Polo衫 & T恤",
+      "subtitle": "用高品质定制服装提升品牌形象。上传您的Logo，获取免费效果图，24小时内收到个性化报价。",
+      "getFreeQuote": "获取免费报价",
+      "chatNow": "立即咨询",
+      "trustedBy": "已服务全球500+企业客户"
+    },
+    "products": {
+      "title": "我们的产品",
+      "subtitle": "专为您的品牌打造的高品质定制服装",
+      "polo": {
+        "name": "Polo衫",
+        "desc": "优质珠地棉面料，适合企业工服和团队服装"
+      },
+      "tshirt": {
+        "name": "T恤",
+        "desc": "柔软棉质混纺，适合活动、营销和休闲服装"
+      },
+      "customize": "立即定制 →",
+      "fromPrice": "起价"
+    },
+    "howItWorks": {
+      "title": "操作流程",
+      "subtitle": "简单4步，获取您的定制服装",
+      "step1": { "title": "选择产品", "desc": "选择您喜欢的Polo衫或T恤款式和颜色" },
+      "step2": { "title": "上传Logo", "desc": "以任意格式上传您的公司Logo或设计" },
+      "step3": { "title": "预览效果图", "desc": "通过即时预览查看产品上的设计效果" },
+      "step4": { "title": "获取报价", "desc": "在24小时内收到个性化报价" }
+    },
+    "features": {
+      "premium": { "title": "优质面料", "desc": "精选面料与印刷工艺，确保持久效果" },
+      "fast": { "title": "快速交付", "desc": "5-7个工作日生产，可选加急服务" },
+      "global": { "title": "全球配送", "desc": "全球范围配送，含物流跟踪" }
+    },
+    "testimonials": {
+      "title": "受行业领先企业信赖"
+    },
+    "contact": {
+      "title": "准备好开始了吗？",
+      "subtitle": "获取您的定制服装报价。工作时间通常2小时内回复。"
+    }
+  },
+  "design": {
+    "pageTitle": "快速设计您的专属{product}",
+    "pageSubtitle": "上传您的Logo，立即查看效果图",
+    "startDesigning": "开始设计",
+    "steps": {
+      "chooseProduct": "选择产品",
+      "uploadLogo": "上传Logo",
+      "adjustLogo": "调整Logo",
+      "preview": "预览并获取报价"
+    },
+    "products": {
+      "polo": "Polo衫",
+      "tshirt": "T恤"
+    },
+    "color": "颜色",
+    "printPlacement": "印刷位置",
+    "placements": {
+      "leftChest": "左胸口",
+      "center": "居中",
+      "back": "背面"
+    },
+    "upload": {
+      "button": "上传Logo",
+      "hint": "支持 PNG、JPG、SVG",
+      "uploaded": "Logo已上传！",
+      "clickToReplace": "点击更换",
+      "vectorHelp": "AI/CDR文件？{link}协助处理",
+      "vectorLink": "通过WhatsApp发送"
+    },
+    "adjust": {
+      "larger": "放大",
+      "smaller": "缩小",
+      "rotate": "旋转",
+      "delete": "删除",
+      "hint": "拖拽移动，使用角落缩放，按需旋转。"
+    },
+    "preview": {
+      "download": "下载",
+      "getQuote": "获取报价",
+      "chatWhatsApp": "WhatsApp咨询"
+    },
+    "modal": {
+      "title": "获取免费报价",
+      "subtitle": "填写您的信息，我们将在24小时内与您联系。",
+      "yourDesign": "您的设计",
+      "emailOrWhatsApp": "邮箱或WhatsApp *",
+      "emailPlaceholder": "your@email.com",
+      "whatsappPlaceholder": "+86 138 0000 0000",
+      "or": "或",
+      "quantity": "数量 *",
+      "quantityPlaceholder": "选择数量",
+      "companyName": "公司名称",
+      "companyPlaceholder": "您的公司",
+      "country": "国家/地区",
+      "countryPlaceholder": "选择国家",
+      "notes": "其他需求",
+      "notesPlaceholder": "任何特殊要求...",
+      "submit": "提交并继续WhatsApp沟通",
+      "submitting": "提交中..."
+    },
+    "quantityOptions": {
+      "10-50": "10 - 50 件",
+      "50-100": "50 - 100 件",
+      "100-300": "100 - 300 件",
+      "300-500": "300 - 500 件",
+      "500+": "500+ 件"
+    },
+    "countries": {
+      "MY": "马来西亚",
+      "SG": "新加坡",
+      "AU": "澳大利亚",
+      "US": "美国",
+      "GB": "英国",
+      "CN": "中国",
+      "HK": "香港",
+      "TW": "台湾",
+      "JP": "日本",
+      "KR": "韩国",
+      "TH": "泰国",
+      "VN": "越南",
+      "PH": "菲律宾",
+      "ID": "印尼",
+      "OTHER": "其他"
+    },
+    "whatsapp": {
+      "message": "您好，我想定制{product}。\n\n产品：{product}\n颜色：{color}\n数量：{quantity}\n\n设计：已在网站上传Logo。\n\n请问可以给我报价吗？"
+    }
+  },
+  "quote": {
+    "success": {
+      "title": "报价请求已收到！",
+      "subtitle1": "{name}，感谢您的询价！",
+      "subtitle2": "我们的团队将审核您的需求，并在24小时内发送个性化报价。",
+      "nextSteps": "接下来会发生什么？",
+      "step1": "审核您的Logo和需求",
+      "step2": "为您创建免费效果图",
+      "step3": "通过WhatsApp/邮件发送详细报价"
+    },
+    "form": {
+      "contactInfo": "联系信息",
+      "orderDetails": "订单详情",
+      "uploadLogo": "上传Logo",
+      "additionalNotes": "其他备注"
+    }
+  },
+  "footer": {
+    "copyright": "© 2024 ZebraCustom. 高端定制服装。"
+  }
+}

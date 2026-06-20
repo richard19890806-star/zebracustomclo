@@ -1,0 +1,165 @@
+{
+  "common": {
+    "brand": "ZebraCustom",
+    "whatsapp": "WhatsApp",
+    "backToHome": "Back to Home"
+  },
+  "nav": {
+    "products": "Products",
+    "howItWorks": "How It Works",
+    "contact": "Contact",
+    "getQuote": "Get Quote"
+  },
+  "home": {
+    "hero": {
+      "title": "Premium Custom",
+      "titleAccent": "Polo & T-Shirts",
+      "subtitle": "Elevate your brand with premium quality custom apparel. Upload your logo, get a free mockup, and receive a personalized quote within 24 hours.",
+      "getFreeQuote": "Get Free Quote",
+      "chatNow": "Chat Now",
+      "trustedBy": "Trusted by 500+ Companies Worldwide"
+    },
+    "products": {
+      "title": "Our Products",
+      "subtitle": "Premium quality custom apparel designed for your brand",
+      "polo": {
+        "name": "Polo Shirts",
+        "desc": "Premium pique fabric, perfect for corporate uniforms and team wear"
+      },
+      "tshirt": {
+        "name": "T-Shirts",
+        "desc": "Soft cotton blend, ideal for events, marketing, and casual wear"
+      },
+      "customize": "Customize →",
+      "fromPrice": "From"
+    },
+    "howItWorks": {
+      "title": "How It Works",
+      "subtitle": "Simple 4-step process to get your custom apparel",
+      "step1": { "title": "Choose Product", "desc": "Select your preferred polo or t-shirt style and color" },
+      "step2": { "title": "Upload Logo", "desc": "Upload your company logo or design in any format" },
+      "step3": { "title": "Preview Mockup", "desc": "See your design on the product with our instant preview" },
+      "step4": { "title": "Get Quote", "desc": "Receive a personalized quote within 24 hours" }
+    },
+    "features": {
+      "premium": { "title": "Premium Quality", "desc": "Premium fabrics and printing methods for lasting results" },
+      "fast": { "title": "Fast Turnaround", "desc": "5-7 business days production, express options available" },
+      "global": { "title": "Global Shipping", "desc": "Worldwide delivery with tracking included" }
+    },
+    "testimonials": {
+      "title": "Trusted by Industry Leaders"
+    },
+    "contact": {
+      "title": "Ready to Get Started?",
+      "subtitle": "Get a free quote for your custom apparel order. We typically respond within 2 hours during business hours."
+    }
+  },
+  "design": {
+    "pageTitle": "Design Your Custom {product}s in Minutes",
+    "pageSubtitle": "Upload Your Logo & Get Instant Preview",
+    "startDesigning": "Start Designing",
+    "steps": {
+      "chooseProduct": "Choose Product",
+      "uploadLogo": "Upload Your Logo",
+      "adjustLogo": "Adjust Your Logo",
+      "preview": "Preview & Get Quote"
+    },
+    "products": {
+      "polo": "Polo Shirt",
+      "tshirt": "T-Shirt"
+    },
+    "color": "Color",
+    "printPlacement": "Print Placement",
+    "placements": {
+      "leftChest": "Left Chest",
+      "center": "Center",
+      "back": "Back"
+    },
+    "upload": {
+      "button": "Upload Logo",
+      "hint": "PNG, JPG, SVG accepted",
+      "uploaded": "Logo uploaded!",
+      "clickToReplace": "Click to replace",
+      "vectorHelp": "AI/CDR files? {link} for support",
+      "vectorLink": "Send via WhatsApp"
+    },
+    "adjust": {
+      "larger": "Larger",
+      "smaller": "Smaller",
+      "rotate": "Rotate",
+      "delete": "Delete",
+      "hint": "Drag to move, use corners to resize, rotate as needed."
+    },
+    "preview": {
+      "download": "Download",
+      "getQuote": "Get Free Quote",
+      "chatWhatsApp": "Chat on WhatsApp"
+    },
+    "modal": {
+      "title": "Get Your Free Quote",
+      "subtitle": "Fill in your details and we'll get back to you within 24 hours.",
+      "yourDesign": "Your Design",
+      "emailOrWhatsApp": "Email or WhatsApp *",
+      "emailPlaceholder": "your@email.com",
+      "whatsappPlaceholder": "+1 234 567 8900",
+      "or": "or",
+      "quantity": "Quantity *",
+      "quantityPlaceholder": "Select quantity",
+      "companyName": "Company Name",
+      "companyPlaceholder": "Your company",
+      "country": "Country",
+      "countryPlaceholder": "Select country",
+      "notes": "Additional Notes",
+      "notesPlaceholder": "Any special requirements...",
+      "submit": "Submit & Continue on WhatsApp",
+      "submitting": "Submitting..."
+    },
+    "quantityOptions": {
+      "10-50": "10 - 50 pieces",
+      "50-100": "50 - 100 pieces",
+      "100-300": "100 - 300 pieces",
+      "300-500": "300 - 500 pieces",
+      "500+": "500+ pieces"
+    },
+    "countries": {
+      "MY": "Malaysia",
+      "SG": "Singapore",
+      "AU": "Australia",
+      "US": "United States",
+      "GB": "United Kingdom",
+      "CN": "China",
+      "HK": "Hong Kong",
+      "TW": "Taiwan",
+      "JP": "Japan",
+      "KR": "South Korea",
+      "TH": "Thailand",
+      "VN": "Vietnam",
+      "PH": "Philippines",
+      "ID": "Indonesia",
+      "OTHER": "Other"
+    },
+    "whatsapp": {
+      "message": "Hi, I want to customize {product}.\n\nProduct: {product}\nColor: {color}\nQuantity: {quantity}\n\nDesign: I've uploaded my logo on your website.\n\nCan you send me a quote?"
+    }
+  },
+  "quote": {
+    "success": {
+      "title": "Quote Request Received!",
+      "subtitle1": "Thank you, {name}. We've received your quote request.",
+      "subtitle2": "Our team will review your requirements and send you a personalized quote within 24 hours.",
+      "nextSteps": "What happens next?",
+      "step1": "We review your logo and requirements",
+      "step2": "Create a free mockup design for you",
+      "step3": "Send you a detailed quote via WhatsApp/Email"
+    },
+    "form": {
+      "contactInfo": "Contact Information",
+      "orderDetails": "Order Details",
+      "uploadLogo": "Upload Your Logo",
+      "additionalNotes": "Additional Notes"
+    }
+  },
+  "footer": {
+    "copyright": "© 2024 ZebraCustom. Premium Custom Apparel."
+  }
+}

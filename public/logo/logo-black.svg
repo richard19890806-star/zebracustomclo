@@ -1,0 +1,12 @@
+<svg width="160" height="48" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <!-- Z shape -->
+    <path d="M10 10 H80 L20 50 H90" stroke="#0D0D0D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Zebra stripes effect -->
+    <line x1="25" y1="15" x2="55" y2="15" stroke="#0D0D0D" stroke-width="2"/>
+    <line x1="20" y1="25" x2="50" y2="25" stroke="#0D0D0D" stroke-width="2"/>
+    <line x1="15" y1="35" x2="45" y2="35" stroke="#0D0D0D" stroke-width="2"/>
+    <!-- Brand text -->
+    <text x="100" y="38" font-family="Inter, Arial, sans-serif" font-size="20" fill="#0D0D0D" letter-spacing="2">ZEBRA</text>
+  </g>
+</svg>
