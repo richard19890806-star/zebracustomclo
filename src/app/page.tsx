@@ -50,7 +50,7 @@ export default function HomePage() {
       {/* ========== NAV ========== */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100/50">
         <div className="max-w-[1280px] mx-auto px-6 h-14 flex items-center justify-between">
-          <Logo variant="black" className="h-5 md:h-6" />
+          <Logo variant="black" />
           <div className="hidden md:flex items-center gap-8">
             <a href="#products" className="text-xs text-gray-500 hover:text-[#1D1D1F] transition-colors tracking-wider uppercase font-medium">
               {isZh ? "产品" : "Products"}
@@ -458,7 +458,7 @@ export default function HomePage() {
       {/* ========== FOOTER ========== */}
       <footer className="py-10 px-6 border-t border-gray-100 bg-white">
         <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
-          <Logo variant="black" className="h-5" />
+          <Logo variant="black" />
           <div className="flex items-center gap-6 text-xs text-gray-400">
             <a
               href="https://wa.me/8617720207293"

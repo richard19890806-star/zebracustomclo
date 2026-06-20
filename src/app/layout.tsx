@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "Design and order custom clothing with your logo. Premium quality POD products with fast global shipping.",
   keywords: ["custom clothing", "POD", "print on demand", "定制服装"],
   icons: {
-    icon: "/logo/icon.svg",
+    icon: "/logo/cutline-icon-final.png",
   },
   openGraph: {
     title: "ZebraCustomClo - Custom Clothing, Your Design",
