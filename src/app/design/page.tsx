@@ -191,14 +191,14 @@ export default function DesignPage() {
     <div className="min-h-screen bg-white">
       {/* Header - Simple & Clean */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <Logo variant="black" />
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <LanguageSwitcher />
             <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
-              <Button size="sm" className="bg-[#25D366] hover:bg-[#20bd5a] text-white gap-2">
+              <Button size="sm" className="bg-[#25D366] hover:bg-[#20bd5a] text-white gap-2 px-3 sm:px-4">
                 <MessageCircle className="w-4 h-4" />
-                {isZh ? "WhatsApp" : "WhatsApp"}
+                <span className="hidden sm:inline">WhatsApp</span>
               </Button>
             </a>
           </div>
@@ -206,19 +206,19 @@ export default function DesignPage() {
       </header>
 
       {/* Hero Section - Enhanced with guidance */}
-      <section className="pt-28 pb-6 px-6 text-center">
+      <section className="pt-28 pb-6 px-4 sm:px-6 text-center overflow-hidden">
         {uploadedLogo ? (
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-50 border border-green-200 rounded-full text-green-700 text-sm font-medium mb-4">
+          <div className="inline-flex max-w-full items-center gap-2 px-4 py-2 bg-green-50 border border-green-200 rounded-full text-green-700 text-sm font-medium mb-4 overflow-hidden">
             <Check className="w-4 h-4" />
             {isZh ? "您的设计已完成！立即获取报价" : "Your design is ready! Get your quote now"}
           </div>
         ) : (
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-yellow-50 border border-yellow-200 rounded-full text-yellow-700 text-sm font-medium mb-4">
+          <div className="inline-flex max-w-full items-center gap-2 px-4 py-2 bg-yellow-50 border border-yellow-200 rounded-full text-yellow-700 text-sm font-medium mb-4 overflow-hidden">
             <Upload className="w-4 h-4" />
             {isZh ? "上传Logo，立即看到真实效果图" : "Upload your logo and see it on a real shirt instantly"}
           </div>
         )}
-        <h1 className="text-4xl font-bold tracking-tight mb-3">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3 leading-tight">
           {uploadedLogo 
             ? (isZh ? "设计已完成！" : "Your Design is Ready!")
             : (isZh ? "设计您的专属Polo衫 / T恤" : "Design Your Custom Polo Shirts / T-Shirts")
@@ -233,7 +233,7 @@ export default function DesignPage() {
       </section>
 
       {/* Main Content - Left/Right Layout */}
-      <section className="max-w-7xl mx-auto px-6 pb-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Left Side - Visual Preview */}
           <div className="order-1">
