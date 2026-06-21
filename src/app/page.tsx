@@ -50,7 +50,7 @@ export default function HomePage() {
       {/* ========== NAV ========== */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100/50">
         <div className="max-w-[1280px] mx-auto px-6 h-14 flex items-center justify-between">
-          <Logo variant="black" className="h-5 md:h-6" />
+          <Logo variant="black" />
           <div className="hidden md:flex items-center gap-8">
             <a href="#products" className="text-xs text-gray-500 hover:text-[#1D1D1F] transition-colors tracking-wider uppercase font-medium">
               {isZh ? "产品" : "Products"}
@@ -68,7 +68,7 @@ export default function HomePage() {
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
             <Link href="/design">
-              <Button size="sm" className="bg-black text-white hover:bg-gray-800 h-8 px-5 text-xs tracking-wide rounded-lg font-medium">
+              <Button size="sm" className="bg-black text-white hover:bg-gray-800 h-8 px-3 sm:px-5 text-xs tracking-wide rounded-lg font-medium whitespace-nowrap">
                 {isZh ? "开始设计" : "Start Design"}
               </Button>
             </Link>
@@ -96,7 +96,7 @@ export default function HomePage() {
           <p className="text-xs tracking-[0.4em] uppercase mb-5 text-gray-400 font-light">
             {isZh ? "专业团队服装定制品牌" : "Bespoke Corporate Apparel Studio"}
           </p>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.92] mb-6 whitespace-nowrap">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-tight md:leading-[0.92] mb-6">
             {isZh ? "让团队穿出专业感" : "Dressed For Success"}
           </h1>
           <p className="text-lg md:text-xl text-gray-300 leading-relaxed mb-10 max-w-[600px] mx-auto font-light">
@@ -116,7 +116,7 @@ export default function HomePage() {
               </button>
             </Link>
           </div>
-          <div className="mt-14 pt-8 border-t border-white/10 flex items-center justify-center gap-10 md:gap-16">
+          <div className="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 sm:flex items-center justify-center gap-6 sm:gap-10 md:gap-16">
             {[
               { num: "500+", label: isZh ? "企业客户" : "Clients" },
               { num: "10+", label: isZh ? "年经验" : "Years" },
@@ -458,7 +458,7 @@ export default function HomePage() {
       {/* ========== FOOTER ========== */}
       <footer className="py-10 px-6 border-t border-gray-100 bg-white">
         <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
-          <Logo variant="black" className="h-5" />
+          <Logo variant="black" />
           <div className="flex items-center gap-6 text-xs text-gray-400">
             <a
               href="https://wa.me/8617720207293"

@@ -1,13 +1,11 @@
 "use client";
 
-import { useState, useCallback, useRef, useEffect } from "react";
-import Link from "next/link";
+import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { Logo } from "@/components/logo";
 import {
-  Shirt,
   Upload,
   RotateCw,
   ZoomIn,
@@ -15,12 +13,17 @@ import {
   Trash2,
   Download,
   MessageCircle,
-  ChevronRight,
   X,
   Check,
   Send,
 } from "lucide-react";
-import { DESIGN_PRODUCTS, getProductById, WHATSAPP_NUMBER, type DesignProduct } from "@/lib/design-products";
+import {
+  DESIGN_PRODUCTS,
+  getProductById,
+  WHATSAPP_NUMBER,
+  type DesignProduct,
+  type ModelGender,
+} from "@/lib/design-products";
 
 export default function DesignPage() {
   const { locale, t } = useLanguage();
@@ -29,8 +32,8 @@ export default function DesignPage() {
   // State
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedProduct, setSelectedProduct] = useState<DesignProduct>(DESIGN_PRODUCTS[0]);
-  const [selectedColor, setSelectedColor] = useState(selectedProduct.colors[0]);
   const [selectedPrintArea, setSelectedPrintArea] = useState(selectedProduct.printAreas[0]);
+  const [selectedModelGender, setSelectedModelGender] = useState<ModelGender>("male");
   const [uploadedLogo, setUploadedLogo] = useState<string | null>(null);
   const [showQuoteModal, setShowQuoteModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -50,7 +53,6 @@ export default function DesignPage() {
     const product = getProductById(productId);
     if (product) {
       setSelectedProduct(product);
-      setSelectedColor(product.colors[0]);
       setSelectedPrintArea(product.printAreas[0]);
       setUploadedLogo(null);
       setCurrentStep(1);
@@ -95,26 +97,14 @@ export default function DesignPage() {
     alert(isZh ? "下载功能开发中..." : "Download feature coming soon...");
   };
 
-  // Get current print area bounds for display
-  const getPrintAreaBounds = () => {
-    const bounds = selectedPrintArea.bounds;
-    return {
-      left: `${bounds.left}%`,
-      top: `${bounds.top}%`,
-      width: `${bounds.width}%`,
-      height: `${bounds.height}%`,
-    };
-  };
-
   // WhatsApp message with details
   const getWhatsAppMessage = () => {
-    const productName = isZh
-      ? (selectedProduct.id === "polo" ? "Polo衫" : "T恤")
-      : selectedProduct.name;
+    const productName = isZh ? selectedProduct.nameZh : selectedProduct.name;
+    const placementName = isZh ? selectedPrintArea.nameZh : selectedPrintArea.name;
 
     const msg = isZh
-      ? `您好，我想定制${productName}。\n\n产品：${productName}\n颜色：${selectedColor.name}\n数量：${quoteForm.quantity || "待定"}\n\n设计：已在网站上传Logo。\n\n请问可以给我报价吗？`
-      : `Hi, I want to customize ${productName}.\n\nProduct: ${productName}\nColor: ${selectedColor.name}\nQuantity: ${quoteForm.quantity || "TBD"}\n\nDesign: I've uploaded my logo on your website.\n\nCan you send me a quote?`;
+      ? `您好，我想定制${productName}。\n\n产品：${productName}\n印花位置：${placementName}\n数量：${quoteForm.quantity || "待定"}\n\n设计：已在网站上传 Logo。\n\n请问可以给我报价吗？`
+      : `Hi, I want to customize ${productName}.\n\nProduct: ${productName}\nPlacement: ${placementName}\nQuantity: ${quoteForm.quantity || "TBD"}\n\nDesign: I've uploaded my logo on your website.\n\nCan you send me a quote?`;
 
     return encodeURIComponent(msg);
   };
@@ -129,8 +119,6 @@ export default function DesignPage() {
     setIsSubmitting(true);
 
     try {
-      const productName = selectedProduct.id === "polo" ? "polo" : "tshirt";
-
       const response = await fetch("/api/quotes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -140,9 +128,9 @@ export default function DesignPage() {
           email: quoteForm.email || "N/A",
           whatsapp: quoteForm.whatsapp || "N/A",
           country: quoteForm.country || "N/A",
-          productType: productName,
+          productType: selectedProduct.id,
           quantity: quoteForm.quantity || "N/A",
-          printingMethod: "Not specified",
+          printingMethod: selectedPrintArea.name,
           industry: "N/A",
           notes: quoteForm.notes || "",
           logoUrl: uploadedLogo || null,
@@ -164,8 +152,8 @@ export default function DesignPage() {
 
   // Get translated product name
   const getProductName = (productId: string) => {
-    if (productId === "polo") return isZh ? "Polo衫" : "Polo Shirt";
-    return isZh ? "T恤" : "T-Shirt";
+    const product = getProductById(productId);
+    return product ? (isZh ? product.nameZh : product.name) : productId;
   };
 
   // Design ready message
@@ -179,26 +167,31 @@ export default function DesignPage() {
   const getCTA2Text = () => isZh ? "WhatsApp立即咨询" : "Talk on WhatsApp Now";
   // Get translated placement name
   const getPlacementName = (placement: string) => {
-    const names: Record<string, Record<string, string>> = {
-      leftChest: { en: "Left Chest", zh: "左胸口" },
-      center: { en: "Center", zh: "居中" },
-      back: { en: "Back", zh: "背面" },
-    };
-    return names[placement]?.[isZh ? "zh" : "en"] || placement;
+    const area = selectedProduct.printAreas.find((item) => item.id === placement);
+    return area ? (isZh ? area.nameZh : area.name) : placement;
+  };
+
+  const garmentImage = selectedPrintArea.view === "front"
+    ? selectedProduct.frontImage
+    : selectedProduct.backImage;
+  const modelImage = selectedProduct.modelImages[selectedModelGender][selectedPrintArea.view];
+  const modelPrintBounds = {
+    ...selectedPrintArea.bounds,
+    top: selectedPrintArea.id === "upper_back" ? 38 : 40,
   };
 
   return (
     <div className="min-h-screen bg-white">
       {/* Header - Simple & Clean */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <Logo variant="black" />
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <LanguageSwitcher />
             <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
-              <Button size="sm" className="bg-[#25D366] hover:bg-[#20bd5a] text-white gap-2">
+              <Button size="sm" className="bg-[#25D366] hover:bg-[#20bd5a] text-white gap-2 px-3 sm:px-4">
                 <MessageCircle className="w-4 h-4" />
-                {isZh ? "WhatsApp" : "WhatsApp"}
+                <span className="hidden sm:inline">WhatsApp</span>
               </Button>
             </a>
           </div>
@@ -206,22 +199,22 @@ export default function DesignPage() {
       </header>
 
       {/* Hero Section - Enhanced with guidance */}
-      <section className="pt-28 pb-6 px-6 text-center">
+      <section className="pt-28 pb-6 px-4 sm:px-6 text-center overflow-hidden">
         {uploadedLogo ? (
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-50 border border-green-200 rounded-full text-green-700 text-sm font-medium mb-4">
+          <div className="inline-flex max-w-full items-center gap-2 px-4 py-2 bg-green-50 border border-green-200 rounded-full text-green-700 text-sm font-medium mb-4 overflow-hidden">
             <Check className="w-4 h-4" />
             {isZh ? "您的设计已完成！立即获取报价" : "Your design is ready! Get your quote now"}
           </div>
         ) : (
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-yellow-50 border border-yellow-200 rounded-full text-yellow-700 text-sm font-medium mb-4">
+          <div className="inline-flex max-w-full items-center gap-2 px-4 py-2 bg-yellow-50 border border-yellow-200 rounded-full text-yellow-700 text-sm font-medium mb-4 overflow-hidden">
             <Upload className="w-4 h-4" />
             {isZh ? "上传Logo，立即看到真实效果图" : "Upload your logo and see it on a real shirt instantly"}
           </div>
         )}
-        <h1 className="text-4xl font-bold tracking-tight mb-3">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3 leading-tight">
           {uploadedLogo 
             ? (isZh ? "设计已完成！" : "Your Design is Ready!")
-            : (isZh ? "设计您的专属Polo衫 / T恤" : "Design Your Custom Polo Shirts / T-Shirts")
+            : (isZh ? "为团队预览专属定制服装" : "Preview Your Custom Teamwear")
           }
         </h1>
         <p className="text-gray-500 text-lg max-w-xl mx-auto">
@@ -232,111 +225,113 @@ export default function DesignPage() {
         </p>
       </section>
 
-      {/* Main Content - Left/Right Layout */}
-      <section className="max-w-7xl mx-auto px-6 pb-16">
-        <div className="grid lg:grid-cols-2 gap-12">
+      {/* Main Content - Preview and conversion controls */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 pb-16">
+        <div className="grid gap-8 lg:grid-cols-3">
           {/* Left Side - Visual Preview */}
-          <div className="order-1">
+          <div className="order-1 lg:col-span-2">
             <div className="sticky top-24">
-              {/* Product Display - Real Mockup Photo */}
-              <div
-                className="aspect-[3/4] rounded-3xl overflow-hidden flex items-center justify-center relative bg-gray-50"
-              >
-                {/* Real garment mockup photo */}
-                <img
-                  src={selectedColor.image}
-                  alt={`${selectedProduct.name} - ${selectedColor.name}`}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-
-                {/* Print Area Indicator */}
-                {selectedPrintArea && (
-                  <div
-                    className="absolute border-2 border-[#FFD100] border-dashed rounded-lg pointer-events-none"
-                    style={{
-                      left: `${selectedPrintArea.bounds.left}%`,
-                      top: `${selectedPrintArea.bounds.top}%`,
-                      width: `${selectedPrintArea.bounds.width}%`,
-                      height: `${selectedPrintArea.bounds.height}%`,
-                      backgroundColor: "rgba(255,209,0,0.08)",
-                    }}
-                  />
-                )}
-
-                {/* Logo Overlay - When uploaded */}
-                {uploadedLogo && (
-                  <div
-                    className="absolute pointer-events-none"
-                    style={{
-                      left: `${selectedPrintArea.bounds.left + selectedPrintArea.bounds.width * 0.1}%`,
-                      top: `${selectedPrintArea.bounds.top + selectedPrintArea.bounds.height * 0.1}%`,
-                      width: `${selectedPrintArea.bounds.width * 0.8}%`,
-                      height: `${selectedPrintArea.bounds.height * 0.8}%`,
-                    }}
-                  >
-                    <img
-                      src={uploadedLogo}
-                      alt="Your Logo"
-                      className="w-full h-full object-contain"
-                    />
+              <div className="grid gap-4 lg:grid-cols-2">
+                <div>
+                  <div className="mb-3 flex items-center justify-between">
+                    <p className="text-sm font-semibold">{isZh ? "成衣效果" : "Garment preview"}</p>
+                    <span className="text-xs text-gray-400">
+                      {selectedPrintArea.view === "front" ? (isZh ? "正面" : "Front") : (isZh ? "背面" : "Back")}
+                    </span>
                   </div>
-                )}
-
-                {/* Color Badge */}
-                <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full text-sm font-medium shadow-sm">
-                  {selectedColor.name}
-                </div>
-
-                {/* Print Area Badge */}
-                <div className="absolute top-4 left-4 bg-yellow-400 text-black px-3 py-1.5 rounded-full text-sm font-bold">
-                  {getPlacementName(selectedPrintArea.position)}
-                </div>
-              </div>
-
-              {/* Color Selector */}
-              <div className="mt-6">
-                <p className="text-sm font-medium mb-3">{t("design.color")}</p>
-                <div className="flex gap-3">
-                  {selectedProduct.colors.map((color) => (
-                    <button
-                      key={color.id}
-                      onClick={() => setSelectedColor(color)}
-                      className={`w-12 h-12 rounded-full border-2 transition-all ${
-                        selectedColor.id === color.id
-                          ? "border-black ring-2 ring-black ring-offset-2"
-                          : "border-gray-200 hover:scale-110"
-                      }`}
-                      style={{ background: color.hex }}
-                      title={color.name}
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gray-200 bg-[#F7F7F5]">
+                    <img
+                      src={garmentImage}
+                      alt={`${getProductName(selectedProduct.id)} ${selectedPrintArea.view}`}
+                      className="absolute inset-0 h-full w-full object-contain"
                     />
-                  ))}
+                    <div
+                      className="absolute pointer-events-none border-2 border-dashed border-white shadow-[0_0_0_1px_rgba(0,0,0,0.4)]"
+                      style={{
+                        left: `${selectedPrintArea.bounds.left}%`,
+                        top: `${selectedPrintArea.bounds.top}%`,
+                        width: `${selectedPrintArea.bounds.width}%`,
+                        height: `${selectedPrintArea.bounds.height}%`,
+                      }}
+                    >
+                      {uploadedLogo && (
+                        <img src={uploadedLogo} alt="Your Logo" className="h-full w-full object-contain p-1" />
+                      )}
+                    </div>
+                    <div className="absolute left-3 top-3 rounded-full bg-black px-3 py-1.5 text-xs font-semibold text-white">
+                      {getPlacementName(selectedPrintArea.id)}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="desktop-model-preview">
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <p className="text-sm font-semibold">{isZh ? "模特上身" : "On-model preview"}</p>
+                    <div className="flex rounded-lg bg-gray-100 p-1" aria-label={isZh ? "选择模特" : "Choose model"}>
+                      {(["male", "female"] as ModelGender[]).map((gender) => (
+                        <button
+                          key={gender}
+                          type="button"
+                          onClick={() => setSelectedModelGender(gender)}
+                          className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                            selectedModelGender === gender ? "bg-white text-black shadow-sm" : "text-gray-500"
+                          }`}
+                        >
+                          {gender === "male" ? (isZh ? "男模" : "Male") : (isZh ? "女模" : "Female")}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gray-200 bg-[#F7F7F5]">
+                    <img
+                      src={modelImage}
+                      alt={`${getProductName(selectedProduct.id)} ${selectedModelGender} model`}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                    <div
+                      className="absolute pointer-events-none border-2 border-dashed border-white shadow-[0_0_0_1px_rgba(0,0,0,0.4)]"
+                      style={{
+                        left: `${modelPrintBounds.left}%`,
+                        top: `${modelPrintBounds.top}%`,
+                        width: `${modelPrintBounds.width}%`,
+                        height: `${modelPrintBounds.height}%`,
+                      }}
+                    >
+                      {uploadedLogo && (
+                        <img src={uploadedLogo} alt="" className="h-full w-full object-contain p-1" />
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              {/* Print Area Selector */}
-              <div className="mt-6">
-                <p className="text-sm font-medium mb-3">{t("design.printPlacement")}</p>
-                <div className="flex gap-2">
+              <div className="mt-5">
+                <p className="mb-3 text-sm font-medium">{isZh ? "Logo 位置" : "Logo placement"}</p>
+                <div className="grid grid-cols-3 gap-2">
                   {selectedProduct.printAreas.map((area) => (
                     <button
                       key={area.id}
+                      type="button"
                       onClick={() => setSelectedPrintArea(area)}
-                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                      className={`min-h-11 rounded-lg px-3 py-2 text-sm font-medium transition-all ${
                         selectedPrintArea.id === area.id
                           ? "bg-black text-white"
-                          : "bg-gray-100 hover:bg-gray-200"
+                          : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                       }`}
                     >
-                      {getPlacementName(area.position)}
+                      {isZh ? area.nameZh : area.name}
                     </button>
                   ))}
                 </div>
+                <p className="mt-2 text-xs text-gray-400 lg:hidden">
+                  {isZh ? "手机端仅显示成衣效果，模特预览可在电脑端查看。" : "Mobile shows the garment preview only. On-model preview is available on desktop."}
+                </p>
               </div>
             </div>
           </div>
 
           {/* Right Side - Step-by-Step Controls */}
-          <div className="order-2">
+          <div className="order-2 lg:col-span-1">
             <div className="space-y-6">
               {/* Step 1: Choose Product */}
               <div
@@ -366,13 +361,12 @@ export default function DesignPage() {
                           : "border-gray-200 hover:border-gray-300"
                       }`}
                     >
-                      <div
-                        className="w-full h-20 rounded-lg mb-2 flex items-center justify-center"
-                        style={{
-                          background: product.id === "polo" ? "#f5f5f5" : "#e5e5e5",
-                        }}
-                      >
-                        <Shirt className="w-10 h-10 text-gray-400" />
+                      <div className="mb-2 flex h-20 w-full items-center justify-center overflow-hidden rounded-lg bg-white">
+                        <img
+                          src={product.frontImage}
+                          alt=""
+                          className="h-full w-full object-contain"
+                        />
                       </div>
                       <p className="font-medium text-sm">{getProductName(product.id)}</p>
                     </button>
@@ -601,16 +595,15 @@ export default function DesignPage() {
             <div className="bg-gray-50 rounded-xl p-4 mb-6">
               <p className="text-sm font-medium mb-2">{t("design.modal.yourDesign")}</p>
               <div className="flex gap-4">
-                <div
-                  className="w-16 h-16 rounded-lg flex items-center justify-center overflow-hidden"
-                  style={{ backgroundColor: selectedColor.hex }}
-                >
-                  <Shirt className="w-8 h-8 text-gray-300" />
+                <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-lg bg-white">
+                  <img src={garmentImage} alt="" className="h-full w-full object-contain" />
                 </div>
                 <div className="flex-1">
                   <p className="font-medium text-sm">{getProductName(selectedProduct.id)}</p>
-                  <p className="text-xs text-gray-500">{selectedColor.name}</p>
-                  <p className="text-xs text-gray-500">{getPlacementName(selectedPrintArea.position)}</p>
+                  <p className="text-xs text-gray-500">{getPlacementName(selectedPrintArea.id)}</p>
+                  <p className="text-xs text-gray-500">
+                    {selectedPrintArea.view === "front" ? (isZh ? "正面" : "Front") : (isZh ? "背面" : "Back")}
+                  </p>
                 </div>
               </div>
             </div>
