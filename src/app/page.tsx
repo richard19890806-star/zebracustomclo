@@ -28,12 +28,11 @@ export default function HomePage() {
 
   // ─── Section 5: Factory carousel — 5 clean slides ───
   const factorySlides = [
-    { img: "/images/homepage/布匹生成过程.jpg", label: isZh ? "布匹生产" : "Fabric Sourcing" },
-    { img: "/images/homepage/绞画工艺展示.jpg", label: isZh ? "数码直喷 / 丝网印刷" : "DTG / Screen Print" },
-    { img: "/images/homepage/刺绣工艺展示.jpg", label: isZh ? "高密刺绣" : "High-Density Embroidery" },
-    { img: "/images/homepage/严格质检.jpg", label: isZh ? "严格质检" : "Strict QC" },
-    { img: "/images/homepage/打包过程.jpg", label: isZh ? "成品包装" : "Final Packaging" },
-    { img: "/images/homepage/团队展示图.jpg", label: isZh ? "专业团队" : "Our Team" },
+    { img: "/images/homepage/严格质检.jpg", label: isZh ? "✅ 成品质检" : "✅ Quality Inspection" },
+    { img: "/images/homepage/打包过程.jpg", label: isZh ? "📦 复核包装" : "📦 Review & Packaging" },
+    { img: "/images/homepage/绞画工艺展示.jpg", label: isZh ? "🖨️ 印花工艺细节" : "🖨️ Printing Process Details" },
+    { img: "/images/homepage/团队展示图.jpg", label: isZh ? "👥 生产统筹" : "👥 Production Coordination" },
+    { img: "/images/homepage/布匹生成过程.jpg", label: isZh ? "🧵 面料整理" : "🧵 Fabric Finishing" },
   ];
 
   const nextSlide = () => setActiveSlide((p) => (p + 1) % factorySlides.length);
@@ -336,26 +335,22 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================
-          SECTION 5: FACTORY TOUR — 5-Slide Clean Carousel
-          1. 布匹生产  → 布匹生成过程
-          2. 数码直喷   → 绞画工艺展示
-          3. 高密刺绣  → 刺绣工艺展示
-          4. 严格质检  → 严格质检
-          5. 成品包装  → 打包过程
+          SECTION 5: FACTORY WORKFLOW — Process Carousel
+          Images are AI-generated representations for illustration
           ============================================================ */}
       <section id="facility" className="py-24 md:py-32 px-6 bg-[#FAFAFA]">
         <div className="max-w-[1280px] mx-auto">
           <div className="text-center mb-14 md:mb-20">
             <p className="text-xs tracking-[0.4em] uppercase text-gray-400 mb-3 font-light">
-              {isZh ? "走进工厂" : "Inside The Facility"}
+              {isZh ? "我们的供应链" : "Our Supply Chain"}
             </p>
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#1D1D1F]">
-              {isZh ? "德国工业级生产线" : "German Engineering Production"}
+              {isZh ? "中国供应链与自有印花工厂" : "China-Based Supply Chain & Print Factory"}
             </h2>
             <p className="text-gray-400 text-sm md:text-base mt-4 max-w-[600px] mx-auto leading-relaxed">
               {isZh
-                ? "从面料到成衣，每一步都精确可控"
-                : "From fabric to finished garment — every step is precisely controlled."}
+                ? "从面料到成品，每一步都严格把控。以下为流程示意展示，非实景拍摄。"
+                : "From fabric to finished goods — every step is tightly controlled. Process visuals shown for illustration."}
             </p>
           </div>
 
