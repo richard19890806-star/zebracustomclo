@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
@@ -25,6 +25,23 @@ import {
   type ModelGender,
 } from "@/lib/design-products";
 
+const warmedImageSources = new Set<string>();
+
+function warmProductImages(product: DesignProduct) {
+  const sources = [
+    product.frontImage,
+    product.backImage,
+    ...Object.values(product.modelImages).flatMap((views) => [views.front, views.back]),
+  ];
+
+  for (const source of sources) {
+    if (warmedImageSources.has(source)) continue;
+    warmedImageSources.add(source);
+    const image = new Image();
+    image.src = source;
+  }
+}
+
 export default function DesignPage() {
   const { locale, t } = useLanguage();
   const isZh = locale === "zh";
@@ -37,6 +54,10 @@ export default function DesignPage() {
   const [uploadedLogo, setUploadedLogo] = useState<string | null>(null);
   const [showQuoteModal, setShowQuoteModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    warmProductImages(selectedProduct);
+  }, [selectedProduct]);
 
   // Quote form state
   const [quoteForm, setQuoteForm] = useState({
@@ -52,6 +73,7 @@ export default function DesignPage() {
   const handleProductChange = (productId: string) => {
     const product = getProductById(productId);
     if (product) {
+      warmProductImages(product);
       setSelectedProduct(product);
       setSelectedPrintArea(product.printAreas[0]);
       setUploadedLogo(null);
@@ -322,6 +344,16 @@ export default function DesignPage() {
                       {isZh ? area.nameZh : area.name}
                     </button>
                   ))}
+                </div>
+                <div className="mt-4 overflow-hidden rounded-xl border border-gray-200 bg-white p-3">
+                  <p className="mb-2 text-xs font-medium text-gray-600">
+                    {isZh ? "定制位置示例" : "Common placement examples"}
+                  </p>
+                  <img
+                    src="/images/design/custom-placement-guide.png"
+                    alt={isZh ? "服装定制位置示例" : "Custom apparel placement examples"}
+                    className="h-auto w-full rounded-lg"
+                  />
                 </div>
                 <p className="mt-2 text-xs text-gray-400 lg:hidden">
                   {isZh ? "手机端仅显示成衣效果，模特预览可在电脑端查看。" : "Mobile shows the garment preview only. On-model preview is available on desktop."}
